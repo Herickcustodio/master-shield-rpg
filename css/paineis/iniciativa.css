@@ -52,11 +52,11 @@
   margin-top: 8px;
   background: var(--bg-card);
   transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-  min-width: 180px;
-  width: 180px;
-  max-width: 180px;
-  height: 140px;
-  min-height: 140px;
+  min-width: 220px;
+  width: 220px;
+  max-width: 220px;
+  height: 150px;
+  min-height: 150px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -65,12 +65,25 @@
 }
 
 .seta-iniciativa {
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
   align-self: center;
-  color: var(--text-muted);
-  font-size: 18px;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8fc5ff;
+  background: rgba(6, 77, 159, 0.14);
+  border: 1px solid rgba(95, 165, 230, 0.28);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(95, 165, 230, 0.08);
   user-select: none;
+}
+
+.seta-iniciativa svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.5;
 }
 
 .turno-ativo-card {

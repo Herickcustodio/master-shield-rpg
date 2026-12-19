@@ -155,6 +155,23 @@ window.onload = () => {
 
   initHistorico();
 
+  document.querySelectorAll(".btn-retrair-painel").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const painel = botao.closest(".painel");
+      if (!painel) return;
+
+      const retraido = painel.classList.toggle("painel--retraido");
+      botao.setAttribute("aria-expanded", String(!retraido));
+      botao.title = retraido ? "Expandir painel" : "Retrair painel";
+      botao.setAttribute("aria-label", botao.title);
+
+      const icone = botao.querySelector("svg");
+      if (icone) {
+        icone.style.transform = retraido ? "rotate(180deg)" : "rotate(0deg)";
+      }
+    });
+  });
+
   // Render inicial
   atualizarIniciativa();
   renderizarStatusGrupo();

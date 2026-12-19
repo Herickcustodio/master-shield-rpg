@@ -368,11 +368,29 @@ body.tema-light .previa-cura { color: #16a34a; }
   align-items: center;
   gap: 10px;
   flex: 1;
+  justify-content: center;
+  min-height: 68px;
+}
+
+.item-ini-nome-topo {
+  width: 100%;
+  min-height: 18px;
+  justify-content: center;
+  padding: 0 8px;
+  box-sizing: border-box;
+  margin-top: 2px;
+  text-align: center;
+}
+
+.item-ini-nome-topo .item-iniciativa-nome {
+  text-align: center;
+  justify-content: center;
+  font-size: 12px;
 }
 
 .item-ini-avatar {
-  width: 44px;
-  height: 44px;
+  width: 68px;
+  height: 68px;
   border-radius: 7px;
   border: 1px solid rgba(255,255,255,0.14);
   background: rgba(255,255,255,0.04);
@@ -383,6 +401,10 @@ body.tema-light .previa-cura { color: #16a34a; }
   font-size: 16px;
   font-weight: bold;
   flex-shrink: 0;
+}
+
+.item-ini-avatar .avatar-img {
+  padding: 3px;
 }
 
 .item-ini-dados {
@@ -433,9 +455,11 @@ body.tema-light .previa-cura { color: #16a34a; }
   flex-wrap: wrap;
   align-content: flex-start;
   gap: 4px;
-  margin-top: auto;
-  flex: 1;
-  min-height: 0;
+  margin-top: 2px;
+  flex: 0 0 26px;
+  height: 26px;
+  min-height: 26px;
+  max-height: 26px;
   overflow: hidden;
 }
 

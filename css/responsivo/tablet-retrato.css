@@ -26,11 +26,10 @@
     box-sizing: border-box;
   }
 
-  /* Ordem dos painéis empilhados: Histórico vai para o final, depois de
-     Grupo e Combatentes. */
+  /* Ordem dos painéis empilhados no modo tablet. */
   .iniciativa      { order: 1; }
-  .painel-tabs     { order: 2; }
-  .painel.turno    { order: 3; }
+  .painel.turno    { order: 2; }
+  .painel-tabs     { order: 3; }
   .status          { order: 4; }
   .historico       { order: 5; }
 
@@ -39,12 +38,62 @@
     min-height: 216px;
   }
 
+  .painel-combate-topo {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .btn-encerrar-combate {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .item-iniciativa {
+    min-width: 135px;
+    width: 135px;
+    max-width: 135px;
+  }
+
+  .item-ini-avatar {
+    width: 44px;
+    height: 44px;
+  }
+
+  .acoes-rapidas-grid {
+    grid-template-columns: 1fr;
+  }
+
   .painel-tabs,
-  .painel.turno,
-  .historico,
-  .status {
+  .painel.turno {
     max-height: 65vh;
-    overflow-y: auto;
+    overflow-y: hidden;
+  }
+
+  .painel-tabs {
+    height: 630px;
+    min-height: 630px;
+    max-height: none;
+  }
+
+  .historico {
+    height: 65vh;
+    min-height: 300px;
+    max-height: 65vh;
+    overflow: hidden;
+  }
+
+  .status {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+  }
+
+  #conteudo-status-grupo {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
   }
 
   .logo-icone {
@@ -67,5 +116,145 @@
 
   .header-campanha {
     font-size: 1rem;
+  }
+
+  /* Scrolls horizontais e verticais internos sem barra visual em tablet. */
+  #lista-iniciativa-conteudo,
+  .ordem-iniciativa-lista,
+  #log-historico {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  #lista-iniciativa-conteudo::-webkit-scrollbar,
+  .ordem-iniciativa-lista::-webkit-scrollbar,
+  #log-historico::-webkit-scrollbar {
+    display: none;
+  }
+
+  #lista-iniciativa-conteudo,
+  .ordem-iniciativa-lista {
+    overflow-y: hidden;
+  }
+
+  #log-historico {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .btn-retrair-painel {
+    display: none;
+  }
+
+  .painel.painel--retraido {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .painel.painel--retraido > :not(.painel-cabecalho) {
+    display: none;
+  }
+
+  .turno-ativo-linha {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .turno-ativo-card,
+  .turno-ativo-card.item-iniciativa {
+    width: 100%;
+    max-width: none;
+    min-height: 150px;
+    height: 150px;
+    flex: 0 0 150px;
+    box-sizing: border-box;
+  }
+
+  .turno-ativo-condicoes-card {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    max-height: 44px;
+    flex: 0 0 44px;
+    padding: 4px 8px;
+  }
+
+  .turno-ativo-avatar {
+    width: 72px;
+    height: 72px;
+  }
+
+  #tab-dados.tab-panel--active {
+    overflow: hidden;
+  }
+
+  .tab-dados-scroll {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    overflow: hidden;
+  }
+
+  .botoes-dados {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(38px, 1fr));
+    gap: 2px;
+    margin-top: 0;
+    width: 100%;
+  }
+
+  .botoes-dados button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .controle-modificador {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 96px 45px;
+    grid-template-rows: repeat(2, auto);
+    column-gap: 6px;
+    row-gap: 4px;
+    justify-content: center;
+    justify-self: center;
+    margin-top: 0;
+  }
+
+  .controle-modificador label {
+    white-space: nowrap;
+  }
+
+  .controle-modificador label,
+  .controle-modificador input {
+    grid-column: 1;
+  }
+
+  .controle-modificador label[for="quantidade"],
+  .controle-modificador #quantidade {
+    grid-row: 1;
+  }
+
+  .controle-modificador label[for="modificador"],
+  .controle-modificador #modificador {
+    grid-row: 2;
+  }
+
+  .controle-modificador input {
+    grid-column: 2;
+  }
+
+  .rolar-resultado-linha {
+    grid-column: 1;
+    grid-row: 3;
+    width: 100%;
   }
 }

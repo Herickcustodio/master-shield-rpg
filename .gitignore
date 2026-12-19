@@ -15,5 +15,8 @@ desktop.ini
 # Dependências (não há build, mas por precaução)
 node_modules/
 
+# Evidências locais e temporários de QA
+.qa/
+
 # Notas de desenvolvimento — não publicar
 informacoes.txt

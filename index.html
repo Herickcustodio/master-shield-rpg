@@ -828,9 +828,19 @@
     <section class="painel historico">
       <div class="painel-cabecalho">
         <h2><i data-lucide="scroll-text"></i> Histórico da Sessão</h2>
-        <button id="btn-limpar-historico" class="btn-limpar-combate">Limpar Histórico</button>
+        <div class="painel-cabecalho-botoes">
+          <button id="btn-limpar-historico" class="btn-limpar-combate">Limpar Histórico</button>
+          <button id="btn-retrair-historico" class="btn-retrair-painel" type="button" title="Retrair painel" aria-label="Retrair painel" aria-expanded="true">
+            <i data-lucide="chevron-up"></i>
+          </button>
+        </div>
       </div>
-      <div id="log-historico"></div>
+      <div class="historico-log-wrap">
+        <div id="log-historico"></div>
+        <button id="btn-historico-recente" class="btn-historico-recente oculto" type="button" title="Ir para a mensagem mais recente" aria-label="Ir para a mensagem mais recente">
+          <i data-lucide="arrow-down"></i>
+        </button>
+      </div>
       <form id="form-historico-nota" class="historico-nota">
         <input type="text" id="historico-nota-texto" class="historico-nota-input"
                placeholder="Anotar no histórico… (ex: o grupo seguiu para a floresta)"
@@ -842,7 +852,12 @@
     <section class="painel status">
       <div class="painel-cabecalho painel-cabecalho--status">
         <h2><i data-lucide="users"></i> Grupo e Combatentes</h2>
-        <button id="btn-novo-heroi-status" class="btn-novo-heroi-status">+ Criar Novo Herói</button>
+        <div class="painel-cabecalho-botoes">
+          <button id="btn-novo-heroi-status" class="btn-novo-heroi-status">+ Criar Novo Herói</button>
+          <button id="btn-retrair-status" class="btn-retrair-painel" type="button" title="Retrair painel" aria-label="Retrair painel" aria-expanded="true">
+            <i data-lucide="chevron-up"></i>
+          </button>
+        </div>
       </div>
       <div id="conteudo-status-grupo"></div>
     </section>

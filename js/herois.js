@@ -13,6 +13,7 @@ import { lancarIniciativaHeroi } from "./combate.js";
 let _corSelecionada = null;
 let _imagemSelecionada = null;
 let _idHeroiExpAtual = null;
+let _posicaoScrollModalHeroi = null;
 
 /** Hex da cor escolhida para o herói (ou null se não tiver). */
 const corHexHeroi = (heroi) => heroi.cor ? (CORES_HEROI.find(c => c.id === heroi.cor)?.hex ?? null) : null;
@@ -154,6 +155,8 @@ function aplicarExpENivel(nivelInicial, expInicial, expMeta) {
 }
 
 export function abrirModalHeroi(idEdicao = null) {
+  _posicaoScrollModalHeroi = { x: window.scrollX, y: window.scrollY };
+
   // Se idEdicao não for uma string (ex: for o objeto de evento de clique), reseta para null
   if (typeof idEdicao !== "string") idEdicao = null;
   const heroi = idEdicao ? estado.partyHerois.find(h => h.id === idEdicao) : null;
@@ -186,6 +189,12 @@ export function abrirModalHeroi(idEdicao = null) {
 
 function fecharModalHeroi() {
   $("modal-heroi").classList.add("oculto");
+
+  if (_posicaoScrollModalHeroi) {
+    const { x, y } = _posicaoScrollModalHeroi;
+    _posicaoScrollModalHeroi = null;
+    requestAnimationFrame(() => window.scrollTo({ left: x, top: y, behavior: "auto" }));
+  }
 }
 
 function confirmarNovoHeroi() {

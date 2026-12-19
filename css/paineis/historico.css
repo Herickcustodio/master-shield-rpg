@@ -8,6 +8,46 @@
   padding: 0 4px;
 }
 
+.historico-log-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.historico-log-wrap #log-historico {
+  width: 100%;
+}
+
+.btn-historico-recente {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(95, 165, 230, 0.5);
+  border-radius: 50%;
+  background: rgba(6, 77, 159, 0.92);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: opacity 0.15s, transform 0.15s, background 0.15s;
+}
+
+.btn-historico-recente:hover {
+  background: #064D9F;
+  transform: translateY(2px);
+}
+
+.btn-historico-recente svg {
+  width: 20px;
+  height: 20px;
+}
+
 #conteudo-status-grupo {
   overflow-y: auto;
   flex: 1;

@@ -41,6 +41,11 @@
     max-width: 150px;
   }
 
+  .item-ini-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
   /* Cabeçalhos dos painéis (título + botões) precisam poder quebrar linha
      nas colunas mais estreitas, senão os botões estouram a borda do card. */
   .painel-cabecalho,
@@ -60,5 +65,44 @@
   .btn-area-cab {
     font-size: 10px;
     padding: 4px 7px;
+  }
+
+  #lista-iniciativa-conteudo,
+  .ordem-iniciativa-lista,
+  #log-historico {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  #lista-iniciativa-conteudo::-webkit-scrollbar,
+  .ordem-iniciativa-lista::-webkit-scrollbar,
+  #log-historico::-webkit-scrollbar {
+    display: none;
+  }
+
+  .btn-retrair-painel {
+    display: none;
+  }
+
+  .painel.painel--retraido {
+    height: 56px;
+    min-height: 56px;
+    max-height: 56px;
+    align-self: start;
+  }
+
+  .painel.painel--retraido > :not(.painel-cabecalho) {
+    display: none;
+  }
+
+  .status {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  #conteudo-status-grupo {
+    height: auto;
+    overflow: visible;
   }
 }

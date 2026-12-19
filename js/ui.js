@@ -75,6 +75,19 @@ export function calcularCorHP(hpAtual, hpMax) {
   return "#e63946";                   // vermelho
 }
 
+export function obterIconeMonstro(monstro) {
+  if (!monstro || monstro.custom) return monstro?.imagem || null;
+  if (monstro.icone) return monstro.icone;
+
+  const id = monstro.nome
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_|_$/g, "");
+  return `monstros/${id}`;
+}
+
 /** Resolve o `src` de um valor de imagem de avatar:
  *   - data URL  → a própria string (foto enviada pelo usuário)
  *   - "pasta/id" → img/pasta/id_white.png   (ex.: "monstros/esqueleto")
@@ -95,6 +108,10 @@ export function preencherAvatar(elemento, nome, imagemBase) {
     img.className = foto ? "avatar-img avatar-img--foto" : "avatar-img";
     img.src = srcAvatar(imagemBase);
     img.alt = nome || "";
+    img.onerror = () => {
+      elemento.innerHTML = "";
+      elemento.textContent = (nome || "?").trim().charAt(0).toUpperCase() || "?";
+    };
     elemento.appendChild(img);
   } else {
     elemento.textContent = (nome || "?").trim().charAt(0).toUpperCase() || "?";
@@ -112,7 +129,7 @@ export function obterImagemCriatura(criatura) {
     return mc?.imagem || null;
   }
   const m = coletaneaMonstros.find(m => m.nome === criatura.nomeBase);
-  return m?.icone || null;
+  return obterIconeMonstro(m);
 }
 
 /** Resolve a CA de um combatente da iniciativa (herói, monstro custom ou da coletânea) */

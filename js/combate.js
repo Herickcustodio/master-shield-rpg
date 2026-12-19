@@ -12,6 +12,7 @@ import { adicionarHistorico } from "./historico.js";
 import { salvarESincronizar } from "./sync.js";
 import {
   calcularCorHP, preencherAvatar, obterImagemCriatura, obterCACriatura, redimensionarImagem,
+  obterIconeMonstro,
 } from "./ui.js";
 import { alternarMortoNocaute } from "./turno.js";
 
@@ -349,7 +350,7 @@ export function atualizarIniciativa() {
     dados.className = "item-ini-dados";
 
     const nomeLinha = document.createElement("div");
-    nomeLinha.className = "item-ini-nome-linha";
+    nomeLinha.className = "item-ini-nome-linha item-ini-nome-topo";
 
     const nome = document.createElement("div");
     nome.className = "item-iniciativa-nome";
@@ -397,7 +398,6 @@ export function atualizarIniciativa() {
     barraFill.style.background = corHP;
     barraWrap.appendChild(barraFill);
 
-    dados.appendChild(nomeLinha);
     dados.appendChild(caLinha);
     dados.appendChild(vidaLinha);
     dados.appendChild(barraWrap);
@@ -432,8 +432,9 @@ export function atualizarIniciativa() {
     }
 
     item.appendChild(topo);
+    item.appendChild(nomeLinha);
     item.appendChild(corpo);
-    if (condicoes.length > 0) item.appendChild(condTags);
+    item.appendChild(condTags);
     item.appendChild(btnMortoCombate);
 
     if (ativo) {
@@ -446,7 +447,10 @@ export function atualizarIniciativa() {
     if (index > 0) {
       const seta = document.createElement("span");
       seta.className = "seta-iniciativa";
-      seta.textContent = "❯";
+      seta.setAttribute("aria-hidden", "true");
+      const icone = document.createElement("i");
+      icone.dataset.lucide = "chevron-right";
+      seta.appendChild(icone);
       container.appendChild(seta);
     }
 
@@ -482,6 +486,17 @@ function renderizarOrdemIniciativa() {
     });
     lista.appendChild(chip);
   });
+
+  requestAnimationFrame(() => {
+    const chipAtivo = lista.querySelector(".ordem-iniciativa-chip--ativa");
+    if (!chipAtivo) return;
+
+    const alvo = chipAtivo.offsetLeft - (lista.clientWidth - chipAtivo.offsetWidth) / 2;
+    lista.scrollTo({
+      left: Math.max(0, alvo),
+      behavior: "smooth"
+    });
+  });
 }
 
 /* ==========================================================================
@@ -513,8 +528,8 @@ export function renderizarColetanea(filtro = "") {
     const topo = document.createElement("div");
     topo.className = "item-monstro-topo";
 
-    // custom → imagem enviada pelo usuário · coletânea → icone fixo (img/monstros/)
-    const imgMonstro = monstro.imagem || monstro.icone;
+    // custom → imagem enviada pelo usuário · coletânea → imagem por nome/ícone
+    const imgMonstro = monstro.imagem || obterIconeMonstro(monstro);
     if (imgMonstro) {
       const av = document.createElement("div");
       av.className = "item-monstro-avatar";

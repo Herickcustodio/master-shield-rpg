@@ -38,6 +38,7 @@ export function renderizarItemHistorico(texto, tipo, hora, cor = null) {
 
   log.appendChild(item);
   log.scrollTop = log.scrollHeight;
+  atualizarBotaoHistoricoRecente();
 }
 
 export function limparHistorico() {
@@ -46,9 +47,35 @@ export function limparHistorico() {
   $("log-historico").innerHTML = "";
 }
 
+export function atualizarBotaoHistoricoRecente() {
+  const log = $("log-historico");
+  const botao = $("btn-historico-recente");
+  if (!log || !botao) return;
+
+  const margem = 24;
+  const estaNoFim = log.scrollHeight - log.scrollTop - log.clientHeight <= margem;
+  botao.classList.toggle("oculto", estaNoFim);
+}
+
 /** Liga o botão de limpar e o campo de anotação manual. Chamado no boot pelo main. */
 export function initHistorico() {
   $("btn-limpar-historico").addEventListener("click", limparHistorico);
+
+  const log = $("log-historico");
+  const botaoRecente = $("btn-historico-recente");
+
+  if (log) {
+    log.addEventListener("scroll", atualizarBotaoHistoricoRecente);
+  }
+
+  requestAnimationFrame(atualizarBotaoHistoricoRecente);
+
+  if (botaoRecente) {
+    botaoRecente.addEventListener("click", () => {
+      if (!log) return;
+      log.scrollTo({ top: log.scrollHeight, behavior: "smooth" });
+    });
+  }
 
   const form = $("form-historico-nota");
   if (!form) return;
